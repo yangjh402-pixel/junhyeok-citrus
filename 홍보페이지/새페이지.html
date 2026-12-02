@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <!-- ✏️ 브라우저 탭 제목과 검색 설명 -->
+  <title>새 페이지 · 준혁이네 감귤</title>
+  <meta name="description" content="여기에 페이지 설명을 한 줄로 적어요">
+  <!-- 기존 사이트와 같은 디자인(글꼴·색·버튼)을 그대로 씁니다 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+  <!-- ① 상단 메뉴 ─ 링크 글자와 주소(href)만 바꾸면 돼요 -->
+  <header class="mast">
+    <nav aria-label="페이지 메뉴">
+      <a href="index.html">홈</a>
+      <a href="#about">소개</a>
+    </nav>
+    <a href="index.html" class="brand"><i class="symbol" aria-hidden="true"></i>준혁이네 감귤</a>
+    <a class="order-link" href="#order">주문 문의</a>
+  </header>
+
+  <!-- ② 흐르는 띠 문구 ─ span 안의 글자를 바꿔요 (<i></i>는 귤잎 아이콘) -->
+  <div class="rail" aria-hidden="true"><div class="rail-track"><span>NEW PAGE <i></i> 준혁이네 감귤 <i></i> JEJU <i></i></span></div></div>
+
+  <main id="main">
+
+    <!-- ③ 큰 첫 화면 ─ 사진 파일 이름(src), 작은 제목, 큰 제목, 버튼을 바꿔요 -->
+    <section class="campaign" aria-label="첫 화면">
+      <div class="screen">
+        <article class="scene fruit-scene">
+          <img class="campaign-art" src="assets/citrus-campaign.webp" alt="사진 설명을 적어요">
+          <div class="hero-copy">
+            <p class="eyebrow"><i></i>작은 제목</p>
+            <h1><span><strong>큰 제목</strong></span><span><strong>두 번째 줄</strong></span></h1>
+            <a class="btn" href="#about">버튼 글자</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ④ 사진 + 설명 블록 ─ 이 <section> 통째로 복사하면 블록이 하나 더 생겨요 -->
+    <section id="about" class="box">
+      <div class="box-visual">
+        <span aria-hidden="true">01</span>
+        <img src="assets/parcel.webp" alt="사진 설명을 적어요">
+      </div>
+      <div class="box-copy">
+        <p class="english">ABOUT</p>
+        <h2>여기에<br>제목을 적어요</h2>
+        <p>본문 문장을 적어요<br>줄을 바꾸려면 &lt;br&gt;을 넣어요</p>
+        <dl>
+          <div><dt>항목 이름</dt><dd>내용</dd></div>
+          <div><dt>항목 이름</dt><dd>내용</dd></div>
+        </dl>
+        <a href="#order" class="btn dark">버튼 글자</a>
+      </div>
+    </section>
+
+    <!-- ⑤ 편지(인용) 블록 ─ 필요 없으면 <section>부터 </section>까지 지워요 -->
+    <section class="letter" aria-labelledby="letter-title">
+      <div class="letter-copy">
+        <h2 id="letter-title">편지 제목</h2>
+        <blockquote>
+          <p>첫 문단을 적어요</p>
+          <p>두 번째 문단을 적어요</p>
+        </blockquote>
+        <p class="sender">보내는 사람</p>
+      </div>
+      <figure><img src="assets/farm-letter-full.webp" alt="사진 설명을 적어요" width="1200" height="1600"></figure>
+    </section>
+
+  </main>
+
+  <!-- ⑥ 맨 아래 연락처 ─ 전화번호는 tel: 과 sms: 뒤의 숫자도 같이 바꿔요 -->
+  <footer id="order">
+    <div class="footer-grid">
+      <div>
+        <p class="english">CONTACT</p>
+        <h2>문의하기</h2>
+        <p>안내 문장을 적어요</p>
+      </div>
+      <div class="phone-block">
+        <span>인석이네 귤이랑농원</span>
+        <a class="phone" href="tel:01096010324">010-9601-0324</a>
+        <a class="btn" href="sms:01096010324">문자 보내기</a>
+      </div>
+    </div>
+    <div class="colophon"><b>준혁이네 감귤</b><a href="#top">처음으로</a></div>
+  </footer>
+
+  <!-- 띠 문구가 끊기지 않게 반복시키는 짧은 코드 (건드리지 않아도 돼요) -->
+  <script>
+    const track = document.querySelector(".rail-track");
+    for (let i = 0; i < 9; i++) track.append(track.firstElementChild.cloneNode(true));
+  </script>
+</body>
+</html>
